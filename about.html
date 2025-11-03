@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>About Us - Real Phone</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .about-container {
+            max-width: 1000px;
+            margin: 100px auto 50px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            color: white;
+            line-height: 1.6;
+        }
+
+        .about-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .about-header h1 {
+            font-size: 2.5rem;
+            color: #ffcc00;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .about-text {
+            flex: 2;
+            min-width: 300px;
+        }
+
+        .about-mission {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .about-team {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .team-member {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .team-member:last-child {
+            border-bottom: none;
+        }
+
+        .team-member img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .team-member img::before {
+            content: "👤";
+            font-size: 1.5rem;
+        }
+
+        .founders-section {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="logo.svg" alt="Real Phone Logo">
+            </div>
+            <div class="nav-links">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#products">Phones</a></li>
+                    <li><a href="index.html#features">Features</a></li>
+                    <li><a href="index.html#accessories">Accessories</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                </ul>
+                <div class="mobile-menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+            <div class="search-cart">
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Search products...">
+                    <button id="search-button">🔍</button>
+                </div>
+                <div class="cart-icon">
+                    <a href="cart.html">🛒 <span class="cart-count">0</span></a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="about-container">
+        <div class="about-header">
+            <h1>About Real Phone</h1>
+            <p>Innovating the future of mobile technology</p>
+        </div>
+
+        <div class="about-content">
+            <div class="about-text">
+                <h2>Our Story</h2>
+                <p>Founded in 2010, Real Phone began with a simple mission: to create smartphones that combine cutting-edge technology with elegant design. What started as a small team of passionate engineers has grown into a global company that ships millions of devices worldwide.</p>
+                
+                <p>Our commitment to innovation has led us to develop breakthrough technologies in camera systems, processors, and battery life. Each Real Phone device is meticulously crafted to deliver an exceptional user experience that keeps you connected to what matters most.</p>
+                
+                <div class="about-mission">
+                    <h3>Our Mission</h3>
+                    <p>To push the boundaries of mobile technology and create devices that empower users to capture life's moments, stay connected, and explore new possibilities.</p>
+                </div>
+                
+                <h2>Our Values</h2>
+                <p>We believe in sustainable innovation, putting our customers first, and maintaining the highest standards of quality in everything we do. Our dedication to ethical sourcing and environmental responsibility ensures that our success doesn't come at the cost of our planet.</p>
+            </div>
+            
+            <div class="about-team">
+                <h2>Leadership Team</h2>
+                
+                <div class="team-member">
+                    <div class="team-image">👤</div>
+                    <div class="team-info">
+                        <strong>Sarah Johnson</strong>
+                        <div>CEO & Founder</div>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <div class="team-image">👤</div>
+                    <div class="team-info">
+                        <strong>Michael Chen</strong>
+                        <div>CTO</div>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <div class="team-image">👤</div>
+                    <div class="team-info">
+                        <strong>Emma Rodriguez</strong>
+                        <div>Head of Design</div>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <div class="team-image">👤</div>
+                    <div class="team-info">
+                        <strong>David Kim</strong>
+                        <div>VP of Engineering</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="founders-section">
+            <h2>Our Founders' Vision</h2>
+            <p>"When we started Real Phone, we envisioned a world where smartphones would be more than just communication devices – they would be powerful tools for creativity, productivity, and human connection. Today, we continue to pursue that vision, constantly pushing the boundaries of what's possible in mobile technology."</p>
+            
+            <div style="margin-top: 20px; text-align: right; font-style: italic;">
+                - Sarah Johnson, CEO & Founder
+            </div>
+        </div>
+    </div>
+
+    <script src="src/app.js"></script>
+    <script src="src/particles.js"></script>
+    <script>
+        // Initialize functionality when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeCart();
+            // Always initialize smooth scroll functionality
+            initializeSmoothScroll();
+            initializeMobileMenu();
+        });
+    </script>
+</body>
+</html>

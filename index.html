@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <title>Real Phone - Premium Mobile Devices</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -11,7 +11,7 @@
         <header>
             <nav>
                 <div class="logo">
-                    <img src="logo.png" alt="Real Phone Logo">
+                    <img src="logo.svg" alt="Real Phone Logo">
                 </div>
                 <div class="nav-links">
                     <ul>
@@ -20,10 +20,23 @@
                         <li><a href="#features">Features</a></li>
                         <li><a href="#accessories">Accessories</a></li>
                         <li><a href="#contact">Contact</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
                     </ul>
+                    <div class="mobile-menu-toggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
                 </div>
-                <div class="cart-icon">
-                    <a href="#cart">🛒 <span class="cart-count">0</span></a>
+                <div class="search-cart">
+                    <div class="search-box">
+                        <input type="text" id="search-input" placeholder="Search products...">
+                        <button id="search-button">🔍</button>
+                    </div>
+                    <div class="cart-icon">
+                        <a href="cart.html">🛒 <span class="cart-count">0</span></a>
+                    </div>
                 </div>
             </nav>
         </header>
@@ -40,28 +53,28 @@
             <div class="information">
                 <div id="circle">
                     <div class="feature one">
-                        <img src="camera.png" alt="Camera Feature">
+                        <img src="camera.svg" alt="Camera Feature">
                         <div class="feature-info">
                             <h3>Pro Camera System</h3>
                             <p>Professional-grade photography with our advanced camera system</p>
                         </div>
                     </div>
                     <div class="feature two">
-                        <img src="processor.png" alt="Processor Feature">
+                        <img src="processor.svg" alt="Processor Feature">
                         <div class="feature-info">
                             <h3>Powerful Processor</h3>
                             <p>Lightning-fast performance for all your needs</p>
                         </div>
                     </div>
                     <div class="feature three">
-                        <img src="display.png" alt="Display Feature">
+                        <img src="display.svg" alt="Display Feature">
                         <div class="feature-info">
                             <h3>Stunning Display</h3>
                             <p>Vibrant colors and crisp details on our premium display</p>
                         </div>
                     </div>
                     <div class="feature four">
-                        <img src="battery.png" alt="Battery Feature">
+                        <img src="battery.svg" alt="Battery Feature">
                         <div class="feature-info">
                             <h3>All-Day Battery</h3>
                             <p>Power that lasts through your busiest days</p>
@@ -76,25 +89,28 @@
                 <h2>Our Premium Collection</h2>
                 <div class="product-grid">
                     <div class="product-card">
-                        <img src="logo.png" alt="Real Phone Pro">
+                        <img src="logo.svg" alt="Real Phone Pro">
                         <h3>Real Phone Pro</h3>
                         <p>Our flagship model with advanced features</p>
                         <div class="price">$899</div>
                         <button class="add-to-cart">Add to Cart</button>
+                        <a href="product-detail.html" class="view-details">View Details</a>
                     </div>
                     <div class="product-card">
-                        <img src="logo.png" alt="Real Phone Plus">
+                        <img src="logo.svg" alt="Real Phone Plus">
                         <h3>Real Phone Plus</h3>
                         <p>Perfect balance of performance and value</p>
                         <div class="price">$699</div>
                         <button class="add-to-cart">Add to Cart</button>
+                        <a href="product-detail.html" class="view-details">View Details</a>
                     </div>
                     <div class="product-card">
-                        <img src="logo.png" alt="Real Phone Lite">
+                        <img src="logo.svg" alt="Real Phone Lite">
                         <h3>Real Phone Lite</h3>
                         <p>Great features at an affordable price</p>
                         <div class="price">$499</div>
                         <button class="add-to-cart">Add to Cart</button>
+                        <a href="product-detail.html" class="view-details">View Details</a>
                     </div>
                 </div>
             </div>
@@ -105,22 +121,25 @@
                 <h2>Perfect Accessories</h2>
                 <div class="accessories-grid">
                     <div class="accessory-card">
-                        <img src="logo.png" alt="Wireless Charger">
+                        <img src="logo.svg" alt="Wireless Charger">
                         <h3>Wireless Charger</h3>
                         <div class="price">$49</div>
                         <button class="add-to-cart">Add to Cart</button>
+                        <a href="product-detail.html" class="view-details">View Details</a>
                     </div>
                     <div class="accessory-card">
-                        <img src="logo.png" alt="Premium Case">
+                        <img src="logo.svg" alt="Premium Case">
                         <h3>Premium Case</h3>
                         <div class="price">$39</div>
                         <button class="add-to-cart">Add to Cart</button>
+                        <a href="product-detail.html" class="view-details">View Details</a>
                     </div>
                     <div class="accessory-card">
-                        <img src="logo.png" alt="Bluetooth Earbuds">
+                        <img src="logo.svg" alt="Bluetooth Earbuds">
                         <h3>Bluetooth Earbuds</h3>
                         <div class="price">$129</div>
                         <button class="add-to-cart">Add to Cart</button>
+                        <a href="product-detail.html" class="view-details">View Details</a>
                     </div>
                 </div>
             </div>
@@ -188,34 +207,15 @@
         </footer>
     </div>
 
+    <script src="src/app.js"></script>
+    <script src="src/particles.js"></script>
     <script>
-        // Simple cart functionality
+        // Initialize functionality when DOM is loaded
         document.addEventListener('DOMContentLoaded', function() {
-            const addToCartButtons = document.querySelectorAll('.add-to-cart');
-            const cartCount = document.querySelector('.cart-count');
-            let count = 0;
-
-            addToCartButtons.forEach(button => {
-                button.addEventListener('click', function() {
-                    count++;
-                    cartCount.textContent = count;
-                    // Animation effect
-                    this.textContent = 'Added!';
-                    setTimeout(() => {
-                        this.textContent = 'Add to Cart';
-                    }, 1500);
-                });
-            });
-
-            // Smooth scrolling for navigation links
-            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                anchor.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    document.querySelector(this.getAttribute('href')).scrollIntoView({
-                        behavior: 'smooth'
-                    });
-                });
-            });
+            initializeCart();
+            initializeSmoothScroll();
+            initializeSearch();
+            initializeMobileMenu();
         });
     </script>
 </body>

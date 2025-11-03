@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Real Phone Pro - Premium Mobile Device</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .product-detail-container {
+            max-width: 1200px;
+            margin: 100px auto 50px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            color: white;
+        }
+
+        .product-detail {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .product-image {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .product-image img {
+            max-width: 100%;
+            max-height: 400px;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .product-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .product-title {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            color: #ffcc00;
+        }
+
+        .product-price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ff4081;
+            margin-bottom: 20px;
+        }
+
+        .product-description {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #e0e0e0;
+        }
+
+        .product-specs {
+            margin: 20px 0;
+        }
+
+        .spec-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .add-to-cart-detail {
+            background: rgba(255, 64, 129, 0.3);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            backdrop-filter: blur(5px);
+            width: 100%;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .add-to-cart-detail:hover {
+            background: rgba(255, 64, 129, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .product-highlights {
+            margin: 20px 0;
+        }
+
+        .highlight-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .highlight-item::before {
+            content: "✓";
+            color: #4caf50;
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        .reviews-section {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .review {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .review-rating {
+            color: #ffcc00;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="logo.svg" alt="Real Phone Logo">
+            </div>
+            <div class="nav-links">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#products">Phones</a></li>
+                    <li><a href="index.html#features">Features</a></li>
+                    <li><a href="index.html#accessories">Accessories</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                </ul>
+                <div class="mobile-menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+            <div class="search-cart">
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Search products...">
+                    <button id="search-button">🔍</button>
+                </div>
+                <div class="cart-icon">
+                    <a href="cart.html">🛒 <span class="cart-count">0</span></a>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <script>
+        // Search functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('search-input');
+            const searchButton = document.getElementById('search-button');
+            
+            // Search when button is clicked
+            searchButton.addEventListener('click', function() {
+                const searchTerm = searchInput.value.toLowerCase().trim();
+                if (searchTerm) {
+                    // Redirect to main page with search term
+                    window.location.href = 'index.html?search=' + encodeURIComponent(searchTerm);
+                }
+            });
+            
+            // Search when Enter key is pressed
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    const searchTerm = searchInput.value.toLowerCase().trim();
+                    if (searchTerm) {
+                        // Redirect to main page with search term
+                        window.location.href = 'index.html?search=' + encodeURIComponent(searchTerm);
+                    }
+                }
+            });
+        });
+    </script>
+
+    <div class="product-detail-container">
+        <div class="product-detail">
+            <div class="product-image">
+                <img src="logo.svg" alt="Real Phone Pro">
+            </div>
+            
+            <div class="product-info">
+                <h1 class="product-title">Real Phone Pro</h1>
+                <div class="product-price">$899.00</div>
+                
+                <p class="product-description">
+                    The Real Phone Pro features our most advanced dual-camera system yet. 
+                    With a 12MP main camera, 12MP ultrawide camera, and 12MP telephoto camera, 
+                    you can take stunning photos in any situation. The Pro camera system 
+                    introduces Night mode portraits and next-level portraiture.
+                </p>
+                
+                <div class="product-specs">
+                    <h3>Specifications</h3>
+                    <div class="spec-item">
+                        <span>Display</span>
+                        <span>6.1-inch Super Retina XDR</span>
+                    </div>
+                    <div class="spec-item">
+                        <span>Processor</span>
+                        <span>A16 Bionic Chip</span>
+                    </div>
+                    <div class="spec-item">
+                        <span>Storage</span>
+                        <span>128GB, 256GB, 512GB</span>
+                    </div>
+                    <div class="spec-item">
+                        <span>Camera</span>
+                        <span>12MP Triple System</span>
+                    </div>
+                    <div class="spec-item">
+                        <span>Battery</span>
+                        <span>3095 mAh</span>
+                    </div>
+                    <div class="spec-item">
+                        <span>Water Resistance</span>
+                        <span>IP68</span>
+                    </div>
+                </div>
+                
+                <div class="product-highlights">
+                    <h3>Key Features</h3>
+                    <div class="highlight-item">
+                        <p>Advanced dual-camera system with Night mode</p>
+                    </div>
+                    <div class="highlight-item">
+                        <p>Cinematic mode adds shallow depth of field effect</p>
+                    </div>
+                    <div class="highlight-item">
+                        <p>ProMotion technology for adaptive refresh rate</p>
+                    </div>
+                    <div class="highlight-item">
+                        <p>Nano-texture glass option for display</p>
+                    </div>
+                </div>
+                
+                <button class="add-to-cart-detail" data-product='{"name":"Real Phone Pro","price":899,"image":"logo.svg"}'>
+                    Add to Cart - $899.00
+                </button>
+            </div>
+        </div>
+        
+        <div class="reviews-section">
+            <h2>Customer Reviews</h2>
+            
+            <div class="review">
+                <div class="review-header">
+                    <strong>John D.</strong>
+                    <div class="review-rating">★★★★★</div>
+                </div>
+                <p>Excellent phone with great camera quality. Battery life is impressive and the design is premium. Highly recommend!</p>
+            </div>
+            
+            <div class="review">
+                <div class="review-header">
+                    <strong>Sarah M.</strong>
+                    <div class="review-rating">★★★★☆</div>
+                </div>
+                <p>Amazing display and performance. Only downside is the price, but you get what you pay for. Worth every penny.</p>
+            </div>
+            
+            <div class="review">
+                <div class="review-header">
+                    <strong>Michael T.</strong>
+                    <div class="review-rating">★★★★★</div>
+                </div>
+                <p>The camera system is incredible, especially in low light. Fast charging is a big plus. Great upgrade from my previous phone.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="src/app.js"></script>
+    <script src="src/particles.js"></script>
+    <script>
+        // Initialize functionality when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeCart();
+            // Always initialize smooth scroll functionality
+            initializeSmoothScroll();
+            initializeMobileMenu();
+            
+            // Add to cart functionality
+            const addToCartButtons = document.querySelectorAll('.add-to-cart-detail');
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const productData = JSON.parse(this.getAttribute('data-product'));
+                    
+                    // Get existing cart from localStorage
+                    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+                    
+                    // Check if product already in cart
+                    const existingItem = cart.find(item => item.name === productData.name);
+                    
+                    if (existingItem) {
+                        existingItem.quantity += 1;
+                    } else {
+                        cart.push({
+                            ...productData,
+                            quantity: 1
+                        });
+                    }
+                    
+                    // Save updated cart to localStorage
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    
+                    // Update cart count
+                    const cartCountElements = document.querySelectorAll('.cart-count');
+                    cartCountElements.forEach(element => {
+                        const count = cart.reduce((total, item) => total + item.quantity, 0);
+                        element.textContent = count;
+                    });
+                    
+                    // Show feedback to user
+                    const originalText = this.textContent;
+                    this.textContent = 'Added to Cart!';
+                    setTimeout(() => {
+                        this.textContent = originalText;
+                    }, 1500);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
